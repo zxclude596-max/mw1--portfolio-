@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mohamed Wael — Digital designer and developer</title>
+<style>
+/* EDIT COLORS HERE */
+:root{--bg:#171a21;--deep:#1f232ce6;--ink:#171a21;--ice:#f1eee6;--coral:#ff8a4c;--gold:#f2c14e}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ice);font:17px/1.7 'Avenir Next','Segoe UI',system-ui,sans-serif}
+[lang=ar] body{font-family:'Geeza Pro','Segoe UI',Tahoma,'Noto Sans Arabic',sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#bg{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#c{display:block;width:100%;height:100%}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 5vw;background:var(--deep)}
+nav{display:flex;gap:24px;font-size:14px}nav a:hover{color:var(--gold)}
+/* language switch: a flipping cube face */
+#lang{width:42px;height:42px;perspective:200px;flex:none}
+#lang i{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.6,-.3,.3,1.3)}
+#lang b{position:absolute;inset:0;display:grid;place-items:center;border-radius:10px;background:var(--coral);color:var(--ink);backface-visibility:hidden;font-style:normal}
+#lang b+b{background:var(--gold);transform:rotateY(180deg)}
+#lang:hover i{transform:rotateY(25deg)}[lang=ar] #lang i{transform:rotateY(180deg)}
+section{min-height:80svh;padding:110px 7vw;display:flex;flex-direction:column;justify-content:center}
+#home{min-height:100svh}
+h1{font-size:clamp(64px,13vw,190px);line-height:.94;font-weight:800;letter-spacing:-.04em;}
+[lang=ar] h1{letter-spacing:0;line-height:1.35}
+h2{font-size:clamp(34px,5vw,64px);line-height:1.2;margin-bottom:32px;font-weight:800}
+.sub{font-size:clamp(19px,2.2vw,26px);max-width:30ch;margin:36px 0}
+.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:12px;font-weight:700;background:var(--coral);color:var(--ink);box-shadow:0 6px 0 var(--deep);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 9px 0 var(--deep)}.btn:active{transform:translateY(5px);box-shadow:0 1px 0 var(--deep)}
+.btn.alt{background:var(--ice)}
+svg.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.lead{font-size:clamp(23px,3.2vw,42px);line-height:1.55;max-width:26em;background:var(--deep);padding:5vw;border-radius:4px 40px 4px 40px;box-shadow:14px 14px 0 #ff8a4c33}
+ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 40px;background:var(--deep);padding:12px 4vw;border-radius:40px 4px}
+li{display:flex;gap:18px;padding:24px 0;border-bottom:1px solid #f1eee626;transition:transform .25s}
+li:hover{transform:translateX(8px)}[dir=rtl] li:hover{transform:translateX(-8px)}
+li:nth-last-child(-n+2){border:0}
+li svg.ic{width:38px;height:38px;color:var(--gold)}
+h3{font-size:21px;line-height:1.4}li p{font-size:15px;opacity:.8}
+.mail{font-size:clamp(19px,4.5vw,56px);font-weight:800;overflow-wrap:anywhere;margin-bottom:36px;direction:ltr;text-align:start}
+footer{padding:24px 7vw;background:var(--deep);font-size:14px}
+@media(max-width:760px){section{padding:100px 6vw 60px}ul{grid-template-columns:1fr}li:nth-last-child(2){border-bottom:1px solid #f1eee626}nav{gap:13px;font-size:13px}#brand{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="bg" aria-hidden="true"><canvas id="c"></canvas></div>
+<header><a id="brand" href="#home" data-t="name" style="font-weight:800"></a><nav id="nav"></nav><button id="lang"><i><b>ع</b><b>EN</b></i></button></header>
+<main>
+<section id="home">
+ <h1><span data-t="first"></span><br><span data-t="last"></span></h1>
+ <p class="sub" data-t="intro"></p>
+ <div class="row"><a class="btn" href="#contact" data-t="cta"></a><a class="btn alt" href="#skills" data-t="see"></a></div>
+</section>
+<section id="about"><h2 data-t="aboutH"></h2><p class="lead" data-t="about"></p></section>
+<section id="skills"><h2 data-t="skillsH"></h2><ul id="list"></ul></section>
+<section id="contact"><h2 data-t="conH"></h2>
+ <p class="mail">mohamedzxxjdddo@gmail.com</p>
+ <div class="row">
+  <a class="btn" href="mailto:mohamedzxxjdddo@gmail.com"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span data-t="mail"></span></a>
+  <a class="btn alt" href="https://wa.me/201226851539" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20l1.5-4.5A8 8 0 1 1 8.5 18.500zM9 9c0 3 3 6 6 6"/></svg><span data-t="wa"></span></a>
+  <bdi dir="ltr">+20 122 685 1539</bdi>
+ </div>
+</section>
+</main>
+<footer>© 2027 <span data-t="name"></span></footer>
+<script>
+/* EDIT ALL TEXT HERE. skills = [title, description], same order as ICONS */
+const T={
+en:{name:'Mohamed Wael',first:'Mohamed',last:'Wael',intro:'I design and build websites and apps that feel good to use.',cta:'Start a conversation',see:'See my skills',
+nav:['Home','About','Skills','Contact'],aboutH:'About me',about:'I am a designer and developer. I care about how a product looks, how it behaves and how it is built, and I treat all three as one job.',
+skillsH:'Skills and expertise',conH:'Let’s make something.',mail:'Send an email',wa:'Chat on WhatsApp',
+skills:[['Website design','Clear layouts with a character of their own.'],['UI/UX design','Flows that make the next step obvious.'],['Web development','Fast sites built from front end to database.'],['Application design','Screens planned around real tasks.'],['Application development','Designs turned into working apps.'],['Creative digital experiences','3D, motion and ideas people remember.'],['Responsive interface design','Comfortable on phones, tablets and desktops.'],['Interactive design','Feedback that answers every touch.']]},
+ar:{name:'محمد وائل',first:'محمد',last:'وائل',intro:'أصمم وأبني مواقع وتطبيقات مريحة وممتعة في الاستخدام.',cta:'ابدأ الحديث معي',see:'تعرّف على مهاراتي',
+nav:['الرئيسية','عنّي','المهارات','تواصل'],aboutH:'نبذة عني',about:'أنا مصمم ومطوّر. أهتم بشكل المنتج وطريقة تفاعله وكيفية بنائه، وأتعامل مع الثلاثة كعمل واحد.',
+skillsH:'المهارات والخبرات',conH:'لنصنع شيئًا معًا.',mail:'أرسل بريدًا',wa:'راسلني على واتساب',
+skills:[['تصميم المواقع','تخطيطات واضحة بشخصية مميزة.'],['تصميم الواجهات وتجربة المستخدم','مسارات تجعل الخطوة التالية واضحة.'],['تطوير الويب','مواقع سريعة من الواجهة حتى قاعدة البيانات.'],['تصميم التطبيقات','شاشات مبنية حول مهام حقيقية.'],['تطوير التطبيقات','تحويل التصاميم إلى تطبيقات تعمل.'],['تجارب رقمية إبداعية','أبعاد ثلاثية وحركة وأفكار تبقى في الذاكرة.'],['تصميم واجهات متجاوبة','مريحة على الهاتف واللوحي والحاسوب.'],['التصميم التفاعلي','استجابة واضحة لكل لمسة.']]}};
+const ICONS=['M3 4h18v16H3zM3 9h18M9 9v11','M5 3l14 8-6 2-3 6z','M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16','M7 3h10v18H7zM10 7h4M10 11h4','M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9','M12 3l2.500 6.500L21 12l-6.500 2.500L12 21l-2.500-6.500L3 12l6.500-2.500z','M2 5h15v11H2zM15 9h7v11h-7z','M9 12V5a2 2 0 014 0v6l6 2-2 8H10l-5-7 2-2z'];
+const $=s=>document.querySelector(s),html=document.documentElement;
+let L='en';
+function render(){
+ const t=T[L];html.lang=L;html.dir=L=='ar'?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('#nav').innerHTML=['home','about','skills','contact'].map((id,i)=>`<a href="#${id}">${t.nav[i]}</a>`).join('');
+ $('#list').innerHTML=t.skills.map((s,i)=>`<li><svg class="ic" viewBox="0 0 24 24"><path d="${ICONS[i]}"/></svg><div><h3>${s[0]}</h3><p>${s[1]}</p></div></li>`).join('');
+ $('#lang').setAttribute('aria-label',L=='en'?'التبديل إلى العربية':'Switch to English');
+}
+$('#lang').onclick=()=>{L=L=='en'?'ar':'en';render()};
+render();
+/* background: thin lines, moved by time, scroll and pointer */
+(()=>{
+const c=document.getElementById('c'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let w,h,mx=-999,my=-999;
+function size(){const d=Math.min(devicePixelRatio||1,1.5);w=c.clientWidth;h=c.clientHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+function draw(ms){
+ const t=still?0:ms/1000,s=scrollY*.004,N=14;
+ x.clearRect(0,0,w,h);
+ for(let i=0;i<N;i++){
+  const base=h*(i+.5)/N;
+  x.beginPath();
+  for(let px=-20;px<=w+20;px+=14){
+   const near=Math.exp(-((px-mx)**2+(base-my)**2)/16000);
+   const y=base+Math.sin(px*.006+t*.5+i*.45+s)*22+Math.sin(px*.013-t*.3+i)*8-near*34;
+   px<0?x.moveTo(px,y):x.lineTo(px,y);
+  }
+  x.strokeStyle=i==9?'#ff8a4ccc':'#f1eee624';x.lineWidth=i==9?2:1;x.stroke();
+ }
+ if(!still)requestAnimationFrame(draw);
+}
+addEventListener('resize',()=>{size();if(still)draw(0)});
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+addEventListener('pointerup',e=>{if(e.pointerType=='touch')mx=my=-999});
+size();requestAnimationFrame(draw);
+})();
+</script>
+</body>
+</html>
